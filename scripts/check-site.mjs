@@ -310,7 +310,7 @@ for (const [route, page] of pages) {
   }
   if (all.includes("__APTABASE_APP_KEY__")) {
     fail("dist", "Aptabase App Key placeholder was not replaced — run the injection (docs/analytics.md)");
-  } else if (!/["']A-[A-Z]{2}-\d{10}["']/.test(all)) {
+  } else if (!/(["'`])A-[A-Z]{2}-\d{10}\1/.test(all)) {
     fail("dist", "no Aptabase App Key in the expected format");
   }
 }

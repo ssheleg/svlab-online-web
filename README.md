@@ -13,7 +13,7 @@ The home page runs one spine: **01 About me → 02 Open source → 03 AI agent p
 ## Local development
 
 ```bash
-nvm use            # Node 22 (see .nvmrc)
+nvm use            # Node 22.23.4 or newer in the Node 22 line (see .nvmrc)
 npm install
 npm run dev        # http://localhost:4321
 ```
