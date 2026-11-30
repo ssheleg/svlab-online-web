@@ -22,7 +22,7 @@ Commands that must pass before deploying:
 1. Ensure working tree is clean on `main` with all release commits.
 2. `git push origin main`
 3. GitHub Actions workflow `.github/workflows/deploy.yml` runs:
-   - `build` — `withastro/action@v3` (Node 22, npm)
+   - `build` — `withastro/action@v3` (Node `^22.23.4`, the floor Astro 7 enforces; npm)
    - `deploy` — `actions/deploy-pages@v4` to the `github-pages` environment
 4. Wait for the workflow to finish green (`gh run watch`).
 
