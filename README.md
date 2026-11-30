@@ -3,7 +3,7 @@
 Personal site of **Siarhei Sheleh** — technical entrepreneur in Warsaw, Poland. **SV Lab** is the container he ships under.
 The home page runs one spine: **01 About me → 02 Open source → 03 AI agent products → 04 Track record → 05 Capabilities**. It carries the open-source work (Nicegram, `sshlg-skills`), the live agent products (Prowl and PrivateClawd), a track record of the other projects shipped in 13 years (each product appears on the page once), the `/about` page, and the consulting front door at `/consulting` for AI advisory, AI transformation, and forward deployment engagements. All inquiries land at [contact@svlab.online](mailto:contact@svlab.online).
 
-- **Stack:** [Astro 6](https://astro.build) · TypeScript · Tailwind CSS v4
+- **Stack:** [Astro 7](https://astro.build) · TypeScript · Tailwind CSS v4
 - **Hosting:** GitHub Pages (static) on the apex domain `svlab.online`
 - **DNS:** Cloudflare
 - **Author:** Siarhei Sheleh — `contact@svlab.online`
