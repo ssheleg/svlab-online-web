@@ -46,3 +46,28 @@ Commands that must pass before deploying:
 
 ## Contacts / ownership
 - Owner: Siarhei Sheleh (`contact@svlab.online`)
+
+## Bridge: Cloudflare Worker while GitHub Actions is locked (since 2026-12-02)
+
+GitHub Actions on the `ssheleg` account refuses to start jobs ("account is locked due to a billing issue", run
+`46523400013`, 2026-11-30), so the Pages workflow cannot publish. The zone `svlab.online` is proxied by Cloudflare, so the
+built site is served as static assets of the Worker `svlab-online-web` ([wrangler.jsonc](../wrangler.jsonc)) on the route
+`svlab.online/*`, in front of the GitHub Pages origin. `www.svlab.online` still reaches GitHub Pages, which redirects to
+the apex.
+
+Credentials, by name only (Observatory vault, issued 2026-12-02 through `tools/cloudflare.py`, 30 days):
+`svlab-online-web/prod/CLOUDFLARE_API_TOKEN` (Workers Scripts Write on the account) and
+`svlab-online-web/prod/CF_WORKERS_ROUTES_TOKEN` (Workers Routes Write on the zone only).
+
+Deploy (build on the Mac Studio, where installs are allowed):
+
+1. A clean install and `npm run build` (tests, `astro check`, `check-site`) must pass.
+2. `npx --yes wrangler@4 deploy` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment, the token
+   taken through `use_secret.py run --env prod svlab-online-web CLOUDFLARE_API_TOKEN -- ...` and never printed.
+3. The route `svlab.online/*` to `svlab-online-web` exists once; create it with the routes token
+   (`POST /zones/{zone}/workers/routes`) only if it is missing.
+4. Verify: `curl -sI https://svlab.online/products/` answers 200 and the page reads as built.
+
+Leaving the bridge, once GitHub billing is cleared: run the Pages workflow on `main`, confirm it is green, then delete the
+route (`DELETE /zones/{zone}/workers/routes/{id}`) and the Worker. While the route exists, a Pages deploy is NOT what
+visitors of the apex see: every change must also go through the bridge deploy above.

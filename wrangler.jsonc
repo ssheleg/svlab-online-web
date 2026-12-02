@@ -1,0 +1,14 @@
+// Bridge hosting while GitHub Actions is locked on the owner's account (billing).
+// Serves the built ./dist as Cloudflare Worker static assets on the route
+// svlab.online/*, in front of the GitHub Pages origin. Removing the route
+// returns traffic to GitHub Pages. Runbook: docs/DEPLOYMENT.md, "Bridge".
+{
+  "name": "svlab-online-web",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
