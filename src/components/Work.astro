@@ -21,6 +21,10 @@ const liveProducts = projects.filter((p) => p.slug !== "sshlg-skills");
         Three agent products live under SV Lab today — built, marketed, and
         operated by me. Each one is in production with paying users, not a demo.
       </p>
+      <p class="prices-link">
+        Prices, payment and policies for everything SV Lab sells:
+        <a href="/products">Products and prices →</a>
+      </p>
     </div>
 
     <div class="grid">
@@ -134,6 +138,16 @@ const liveProducts = projects.filter((p) => p.slug !== "sshlg-skills");
     margin-top: 1rem;
     color: var(--color-fg-muted);
     line-height: 1.65;
+  }
+
+  .prices-link a {
+    color: #67e8f9;
+    text-decoration: none;
+  }
+
+  .prices-link a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .grid {

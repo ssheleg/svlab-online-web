@@ -1,0 +1,96 @@
+---
+import DocPage from "@/components/DocPage.astro";
+import { site } from "@/data/site";
+import { soldProducts } from "@/data/billing";
+
+const l = site.legal;
+const address = `${l.streetAddress}, ${l.postalCode} ${l.city}, ${l.country}`;
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: site.name,
+  legalName: `${l.owner} ${l.tradeName}`,
+  url: site.url,
+  email: site.email,
+  vatID: l.vat,
+  taxID: l.nip,
+  founder: { "@type": "Person", name: l.owner },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: l.streetAddress,
+    postalCode: l.postalCode,
+    addressLocality: l.city,
+    addressCountry: l.countryCode,
+  },
+};
+---
+
+<DocPage
+  title="Company details"
+  description={`The business behind ${site.name} and its products: legal form, registered address, tax numbers and contact.`}
+  label="COMPANY DETAILS"
+  heading="Who you are dealing with."
+  lede={`${site.name} is the trade name of ${l.owner}, a sole proprietorship registered in Poland. It builds, sells and supports the products listed on this site.`}
+  updated="2 December 2026"
+  extraSchemas={[orgSchema]}
+>
+  <dl class="card">
+    <div><dt class="mono-label">Business</dt><dd>{l.owner}, trading as {l.tradeName}</dd></div>
+    <div><dt class="mono-label">Legal form</dt><dd>{l.form}</dd></div>
+    <div><dt class="mono-label">Registered address</dt><dd>{address}</dd></div>
+    <div><dt class="mono-label">NIP (tax number)</dt><dd>{l.nip}</dd></div>
+    <div><dt class="mono-label">EU VAT number</dt><dd>{l.vat}</dd></div>
+    <div><dt class="mono-label">Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+  </dl>
+
+  <h2>Products sold by {site.name}</h2>
+  <ul>
+    {soldProducts.map((p) => (
+      <li><a href={p.url} target="_blank" rel="noopener noreferrer">{p.name}</a>: {p.what} Support: <a href={`mailto:${p.support}`}>{p.support}</a></li>
+    ))}
+  </ul>
+  <p>
+    Prices, payment and each product's own policies are on
+    <a href="/products">Products and prices</a>.
+  </p>
+
+  <h2>Policies</h2>
+  <ul>
+    <li><a href="/terms">Terms of sale</a>: the general rules for buying from {site.name}.</li>
+    <li><a href="/refunds">Refunds and cancellation</a>: how to cancel and how to get money back.</li>
+    <li><a href="/privacy">Privacy</a>: what this site and our products do with personal data.</li>
+  </ul>
+</DocPage>
+
+<style>
+  .card {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1.6rem 1.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .card > div {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  @media (min-width: 760px) {
+    .card > div {
+      grid-template-columns: 13rem 1fr;
+      gap: 1rem;
+    }
+  }
+
+  .card dt {
+    padding-top: 0.3rem;
+    color: var(--color-fg-subtle);
+  }
+
+  .card dd {
+    color: var(--color-fg);
+  }
+</style>

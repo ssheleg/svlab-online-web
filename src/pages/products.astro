@@ -1,0 +1,190 @@
+---
+import DocPage from "@/components/DocPage.astro";
+import { site } from "@/data/site";
+import { soldProducts, checkoutLabel } from "@/data/billing";
+
+const updated = "2 December 2026";
+const description = `Every product ${site.name} sells, with prices, how payment works, support contacts and each product's terms, privacy and refund pages.`;
+
+const catalogSchema = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: `${site.name} products`,
+  url: new URL("/products", site.url).toString(),
+  itemListElement: soldProducts.map((p) => ({
+    "@type": "Offer",
+    url: p.pages.pricing,
+    seller: { "@type": "Organization", name: site.name, url: site.url },
+    itemOffered: {
+      "@type": "SoftwareApplication",
+      name: p.name,
+      url: p.url,
+      description: p.what,
+    },
+  })),
+};
+---
+
+<DocPage
+  title="Products and prices"
+  description={description}
+  label="PRODUCTS · PRICES · PAYMENTS"
+  heading="What SV Lab sells."
+  lede={`${site.name} is the business of ${site.legal.owner} in Warsaw, Poland. These are the products it charges for, what each costs and where to get help with a payment.`}
+  updated={updated}
+  extraSchemas={[catalogSchema]}
+>
+  <section class="products" aria-label="Products">
+    {soldProducts.map((p) => (
+      <article class="product" id={p.slug}>
+        <header class="product-head">
+          <h2>{p.name}</h2>
+          <a class="domain" href={p.url} target="_blank" rel="noopener noreferrer">
+            {p.domain} ↗
+          </a>
+        </header>
+        <p>{p.what}</p>
+
+        <dl class="facts">
+          <div>
+            <dt class="mono-label">Prices</dt>
+            <dd>
+              <ul>
+                {p.prices.map((line) => <li>{line}</li>)}
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt class="mono-label">Payment</dt>
+            <dd>{checkoutLabel[p.checkout]}</dd>
+          </div>
+          <div>
+            <dt class="mono-label">Cancel and refund</dt>
+            <dd>{p.refunds}</dd>
+          </div>
+          <div>
+            <dt class="mono-label">Support</dt>
+            <dd><a href={`mailto:${p.support}`}>{p.support}</a></dd>
+          </div>
+          <div>
+            <dt class="mono-label">Policies</dt>
+            <dd class="links">
+              <a href={p.pages.pricing} target="_blank" rel="noopener noreferrer">Pricing</a>
+              <a href={p.pages.terms} target="_blank" rel="noopener noreferrer">Terms</a>
+              <a href={p.pages.privacy} target="_blank" rel="noopener noreferrer">Privacy</a>
+              {p.pages.refunds && (
+                <a href={p.pages.refunds} target="_blank" rel="noopener noreferrer">Refunds</a>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </article>
+    ))}
+  </section>
+
+  <h2>Consulting</h2>
+  <p>
+    AI advisory, AI transformation and forward deployment work is agreed in
+    writing for each client and invoiced by {site.name}. It is not sold through an
+    online checkout. See <a href="/consulting">Consulting</a> or write to
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>How payment works</h2>
+  <p>
+    Card payments for these products are processed by Stripe. Prices are shown
+    in US dollars before you pay, and the checkout page shows the final amount,
+    tax included.
+  </p>
+  <ul>
+    <li>
+      <strong>Stripe Managed Payments.</strong> When the checkout says the order is
+      sold through Link, Link (Stripe's reseller) is the merchant of record: it
+      takes the payment, issues the receipt and handles sales tax and VAT. Its
+      legal name is on the checkout page and the receipt.
+    </li>
+    <li>
+      <strong>Direct sales.</strong> Otherwise {site.name} ({site.legal.owner}) is the
+      seller and issues the invoice.
+    </li>
+    <li>
+      <strong>App stores.</strong> A purchase made inside the Mac App Store, the App
+      Store or Google Play is sold by Apple or Google under their terms, and
+      refunds go through them.
+    </li>
+  </ul>
+
+  <h2>Questions about a charge</h2>
+  <p>
+    Write to the product's support address above, or to
+    <a href={`mailto:${site.email}`}>{site.email}</a>. We answer within one business
+    day. The seller's details are on <a href="/legal">Company details</a>, and the
+    general rules are in the <a href="/terms">Terms of sale</a> and
+    <a href="/refunds">Refunds and cancellation</a>.
+  </p>
+</DocPage>
+
+<style>
+  .products {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .product {
+    padding: 1.6rem 1.5rem 1.4rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .product-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .product-head h2 {
+    margin-top: 0 !important;
+  }
+
+  .domain {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none !important;
+  }
+
+  .facts {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .facts > div {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  @media (min-width: 760px) {
+    .facts > div {
+      grid-template-columns: 11rem 1fr;
+      gap: 1rem;
+    }
+  }
+
+  .facts dt {
+    padding-top: 0.3rem;
+    color: var(--color-fg-subtle);
+  }
+
+  .facts ul {
+    margin-top: 0 !important;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+  }
+</style>

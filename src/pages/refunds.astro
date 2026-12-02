@@ -1,0 +1,82 @@
+---
+import DocPage from "@/components/DocPage.astro";
+import { site } from "@/data/site";
+import { soldProducts } from "@/data/billing";
+---
+
+<DocPage
+  title="Refunds and cancellation"
+  description={`How to cancel a ${site.name} subscription and how to get a refund, product by product.`}
+  label="REFUNDS · CANCELLATION"
+  heading="Refunds and cancellation."
+  lede="How to stop a subscription and when you get your money back. If something here is unclear, write to support before you dispute a charge with your bank: it is faster for both of us."
+  updated="2 December 2026"
+>
+  <h2>Cancelling a subscription</h2>
+  <p>
+    Cancel at any time in the product's account settings or by writing to its
+    support address. The plan stays active until the end of the period you have
+    paid for and then stops renewing. You are not charged again after you cancel.
+  </p>
+
+  <h2>Always refunded</h2>
+  <ul>
+    <li>A charge you did not authorise.</li>
+    <li>A duplicate charge, or an amount different from the one shown at checkout.</li>
+    <li>A purchase that was not delivered and that we could not fix after you told us.</li>
+  </ul>
+  <p>Write to support within 60 days of the charge with the receipt or the last four digits of the card.</p>
+
+  <h2>Product by product</h2>
+  {soldProducts.map((p) => (
+    <section class="item" id={p.slug}>
+      <h3>{p.name}</h3>
+      <p>{p.refunds}</p>
+      <p>
+        Support: <a href={`mailto:${p.support}`}>{p.support}</a>
+        {p.pages.refunds && (
+          <>
+            {" · "}
+            <a href={p.pages.refunds} target="_blank" rel="noopener noreferrer">Full refund policy</a>
+          </>
+        )}
+      </p>
+    </section>
+  ))}
+
+  <h2>EU right of withdrawal</h2>
+  <p>
+    A consumer in the European Union may withdraw from an online purchase within
+    14 days. Our products are digital and start at once: at checkout you agree to
+    immediate delivery, and the withdrawal right ends when delivery starts. The
+    refunds above still apply.
+  </p>
+
+  <h2>How refunds are paid</h2>
+  <p>
+    A refund goes back to the card or payment method you used, usually within 5
+    to 10 business days, depending on your bank. When the checkout says the order
+    was sold through Link (Stripe Managed Payments), Link issues the refund and its
+    receipt.
+  </p>
+
+  <h2>App store purchases</h2>
+  <p>
+    Purchases made in the Mac App Store, the App Store or Google Play are refunded
+    by Apple or Google. Apple: reportaproblem.apple.com. Google: the order page in
+    Google Play.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    The product's support address above, or
+    <a href={`mailto:${site.email}`}>{site.email}</a>. We answer within one business
+    day.
+  </p>
+</DocPage>
+
+<style>
+  .item {
+    padding-top: 0.25rem;
+  }
+</style>

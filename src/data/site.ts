@@ -40,10 +40,15 @@ export const site = {
     install: "npx github:ssheleg/sshlg-skills install",
   },
   social: [] as { label: string; href: string }[],
-  // Retained for invoicing and contracts. Nothing renders these — the public
-  // site deliberately does not publish the address or tax identifiers.
+  // The seller's details, published on /legal and in the footer. Stripe's
+  // business-website review and Polish e-commerce law (UŚUDE art. 5) ask for
+  // the business name, address, tax number and contact. Published by the
+  // owner's order of 2026-12-02 (docs/decisions.md, D-1), reversing 2ba4263.
   legal: {
     entity: "SV Lab — Siarhei Sheleh",
+    owner: "Siarhei Sheleh",
+    tradeName: "SV Lab",
+    form: "Sole proprietorship registered in Poland (jednoosobowa działalność gospodarcza, CEIDG)",
     streetAddress: "Rajmunda 35",
     postalCode: "03-606",
     city: "Warsaw",
