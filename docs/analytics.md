@@ -63,8 +63,9 @@ Every event carries `page` (the path as a template, never a query string or hash
 A `mailto:` click never sends the address, subject or body. Every prop passes one filter: scalars
 only, keys that could hold personal data or free text dropped, any string with `@` or a URL dropped.
 
-The site has no forms, no language switch, no cookie banner, no privacy page and no CSP (checked
-2026-10-09); if a CSP is added, it needs `connect-src https://analytics.sshlg.me`.
+The site has no forms, no language switch, no cookie banner and no CSP (checked
+2026-10-09). Since 2026-12-02 `/privacy` describes this analytics in plain words; change it in the same
+commit as any change here; if a CSP is added, it needs `connect-src https://analytics.sshlg.me`.
 
 ## The App Key
 

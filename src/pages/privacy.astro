@@ -1,0 +1,83 @@
+---
+import DocPage from "@/components/DocPage.astro";
+import { site } from "@/data/site";
+import { soldProducts } from "@/data/billing";
+
+const l = site.legal;
+---
+
+<DocPage
+  title="Privacy"
+  description={`What ${site.name} does with personal data: this website, purchases and support, and where each product's own privacy policy is.`}
+  label="PRIVACY"
+  heading="Privacy."
+  lede={`How ${site.name} handles personal data. This page covers this website, payments and support email; each product's own privacy policy covers the data that product processes.`}
+  updated="2 December 2026"
+>
+  <h2>Controller</h2>
+  <p>
+    {l.owner}, trading as {l.tradeName}, {l.streetAddress}, {l.postalCode}
+    {l.city}, {l.country}, NIP {l.nip}. Contact for any privacy question:
+    <a href={`mailto:${site.email}`}>{site.email}</a>.
+  </p>
+
+  <h2>This website</h2>
+  <p>
+    svlab.online is a static site with no forms. It sets no cookies, stores
+    nothing in your browser and runs no advertising trackers. The hosting
+    provider (GitHub Pages) and the network provider (Cloudflare) process
+    technical data such as IP addresses to deliver and protect the site.
+  </p>
+  <p>
+    We count page views and clicks on links with our own analytics server
+    (Aptabase, run by us on DigitalOcean in Frankfurt). Each event carries the
+    page path, which link was clicked, and a random session identifier that
+    lives only in the open page and is never stored. Events never carry an
+    email address, a search query or anything you type. The legal basis is our
+    legitimate interest in knowing which pages are read.
+  </p>
+
+  <h2>Email</h2>
+  <p>
+    When you write to us, we use your address and message to answer you and keep
+    the correspondence for as long as it is needed for that, and for business
+    records as the law requires.
+  </p>
+
+  <h2>Purchases</h2>
+  <p>
+    Payments are processed by Stripe. We receive your name, email, country,
+    billing details and the payment status, never your full card number. When an
+    order is sold through Link (Stripe Managed Payments), Link processes the
+    payment and tax data as merchant of record under its own privacy policy. We
+    keep invoices and payment records for the period Polish tax law requires.
+  </p>
+
+  <h2>Our products</h2>
+  <p>Each product explains the data it processes in its own policy:</p>
+  <ul>
+    {soldProducts.map((p) => (
+      <li><a href={p.pages.privacy} target="_blank" rel="noopener noreferrer">{p.name} privacy policy</a></li>
+    ))}
+  </ul>
+
+  <h2>Legal basis</h2>
+  <p>
+    We process personal data to perform a contract with you (purchases and
+    support), to meet legal duties (tax and accounting records) and for our
+    legitimate interest in answering messages and preventing fraud.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Under the GDPR you can ask for access to your data, its correction, deletion,
+    restriction or transfer, and object to processing based on legitimate
+    interest. Write to <a href={`mailto:${site.email}`}>{site.email}</a>; we answer
+    within one month. You may also complain to the Polish supervisory authority,
+    the President of the Personal Data Protection Office (UODO), or to the
+    authority where you live.
+  </p>
+
+  <h2>Changes</h2>
+  <p>The date at the top shows the current version of this page.</p>
+</DocPage>

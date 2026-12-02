@@ -2,6 +2,17 @@
 import Logo from "./Logo.astro";
 import { site } from "@/data/site";
 import { projects } from "@/data/projects";
+import { soldProducts } from "@/data/billing";
+
+// Paid products not already among the lab projects (Screen2Shot), so the footer
+// lists everything SV Lab sells.
+const footerProducts = [
+  ...projects.map((p) => ({ name: p.name, url: p.url })),
+  ...soldProducts
+    .filter((s) => !projects.some((p) => p.slug === s.slug))
+    .map((s) => ({ name: s.name, url: s.url })),
+];
+const l = site.legal;
 
 const year = new Date().getFullYear();
 ---
@@ -30,7 +41,7 @@ const year = new Date().getFullYear();
 
     <nav class="col" aria-label="Products">
       <span class="mono-label">// PRODUCTS</span>
-      {projects.map((p) => (
+      {footerProducts.map((p) => (
         <a href={p.url} target="_blank" rel="noopener noreferrer">
           {p.name}
           <span class="ext" aria-hidden="true">↗</span>
@@ -46,6 +57,12 @@ const year = new Date().getFullYear();
         GitHub
         <span class="ext" aria-hidden="true">↗</span>
       </a>
+      <span class="mono-label legal-label">// BUSINESS</span>
+      <a href="/products">Products and prices</a>
+      <a href="/legal">Company details</a>
+      <a href="/terms">Terms of sale</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/refunds">Refunds</a>
     </div>
   </div>
 
@@ -53,6 +70,10 @@ const year = new Date().getFullYear();
     <div class="legal-block">
       <span>
         © {year} {site.legal.entity}. All rights reserved.
+      </span>
+      <span>
+        {l.owner}, trading as {l.tradeName} · {l.streetAddress}, {l.postalCode}
+        {l.city}, {l.country} · NIP {l.nip} · VAT {l.vat}
       </span>
     </div>
     <span class="mono-label">// SVLAB.ONLINE · v1</span>
@@ -119,6 +140,10 @@ const year = new Date().getFullYear();
   .col .muted {
     color: var(--color-fg-muted);
     font-size: 0.92rem;
+  }
+
+  .legal-label {
+    margin-top: 0.9rem;
   }
 
   .ext {

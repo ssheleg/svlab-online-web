@@ -39,6 +39,9 @@ The OG generator ([`scripts/build-og.mjs`](scripts/build-og.mjs)) is templated a
 | `/consulting/ai-advisory`           | Landing page for AI advisory engagements (apply AI to a specific use case fast). Emits `Service` + `FAQPage` JSON-LD schemas. |
 | `/consulting/ai-transformation`     | Landing page for AI transformation engagements (rewire processes, data, and org around AI). Emits `Service` + `FAQPage` JSON-LD schemas. |
 | `/consulting/forward-deployment`    | Landing page for forward deployment engagements (embedded engineer shipping production systems inside your team and stack). Emits `Service` + `FAQPage` JSON-LD schemas. |
+| `/products`                         | Every product SV Lab charges for (from `src/data/billing.ts`): what it is, prices, checkout mode, refunds, support, policy links. Emits an `OfferCatalog` schema. |
+| `/legal`                            | Company details: business, legal form, registered address, NIP, VAT, email. Emits an `Organization` schema. |
+| `/terms` · `/privacy` · `/refunds`  | SV Lab terms of sale, privacy and refund policy; each links the products' own pages. Decision: [docs/decisions.md](docs/decisions.md) D-1. |
 | `/404`                              | Themed not-found page.                                       |
 
 All "Book a consultation" buttons render as pre-filled `mailto:` links — no backend, deploys cleanly to GitHub Pages. Subject and body templates live in [`src/data/consulting.ts`](src/data/consulting.ts) (`service.cta`).
@@ -68,7 +71,8 @@ src/
     ConsultingHubCard.astro     # service card used on the /consulting hub
     GradientMesh.astro · GridBg.astro · Logo.astro
   data/
-    site.ts                     # name, email, founder, legal entity (JSON-LD still uses address/NIP/VAT)
+    site.ts                     # name, email, founder, legal entity (published on /legal and in the footer)
+    billing.ts                  # SOT for every product SV Lab charges for (/products, /refunds, footer)
     projects.ts                 # SOT for live SV Lab projects; `agentProducts` drives every "N agent products" figure
     track-record.ts             # SOT for career projects
     capabilities.ts             # capability tiles

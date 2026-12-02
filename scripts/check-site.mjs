@@ -31,7 +31,25 @@ const EXPECTED_PAGES = [
   "/consulting/ai-advisory",
   "/consulting/ai-transformation",
   "/consulting/forward-deployment",
+  "/products",
+  "/legal",
+  "/terms",
+  "/privacy",
+  "/refunds",
 ];
+
+// Stripe's business-website review: the seller's details and every sold
+// product's support address must be on the pages a reviewer opens
+// (docs/decisions.md D-1). Address and NIP are published since 2026-12-02.
+const REQUIRED_ON = {
+  "/legal": ["Rajmunda 35", "03-606 Warsaw", "5223265821", "PL5223265821", "contact@svlab.online", "SV Lab"],
+  "/products": ["Prowl", "Screen2Shot", "support@prowl.chat", "support@screen2shot.com", "Stripe"],
+  "/refunds": ["Cancel", "14 days", "support@screen2shot.com"],
+  "/terms": ["Polish law", "5223265821"],
+  "/privacy": ["GDPR", "UODO"],
+};
+// No em dash in the new business pages (operator rule for text people read).
+const NO_EM_DASH = ["/products", "/legal", "/terms", "/privacy", "/refunds"];
 
 // Retired positioning, stale numbers, and identifiers the site deliberately
 // does not publish (see `site.legal` — kept for invoicing, never rendered).
@@ -43,8 +61,6 @@ const FORBIDDEN = [
   "solo studio",
   "12+ years",
   "Twelve years",
-  "Rajmunda",
-  "5223265821",
   // Retired 2026-10-21. CheckMyData is no longer presented anywhere on the
   // site, and these Prowl and PrivateClawd figures were superseded by the
   // products' own pages (sources: docs/handoffs/2026-10-21-facts-refresh.md).
@@ -185,6 +201,13 @@ for (const [route, page] of pages) {
     for (const need of REQUIRED_ABOUT) {
       if (!html.includes(need)) fail(route, `about page missing "${need}"`);
     }
+  }
+  for (const need of REQUIRED_ON[route] ?? []) {
+    if (!text.includes(need)) fail(route, `missing required string "${need}"`);
+  }
+  if (NO_EM_DASH.includes(route)) {
+    const main = text.split('<main')[1]?.split('</main>')[0] ?? "";
+    if (main.includes("\u2014")) fail(route, "main content contains an em dash");
   }
   if (route === "/") {
     for (const need of REQUIRED_HOME) {
