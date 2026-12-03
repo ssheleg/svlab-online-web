@@ -32,3 +32,27 @@ Stripe. CheckMyData stays on the home page as an open-source project; nothing is
 - Prowl's refund wording repeats its own terms; the SV Lab-wide commitments on `/refunds` (unauthorised, duplicate or
   undelivered charges always refunded, within 60 days) are new and were chosen as the safe minimum.
 - Prices change on the products' sites; re-read them before editing `billing.ts`.
+
+## D-2 · 2026-12-03 · Forgejo runs the site's gate nightly, not the GitHub Pages deploy
+
+**Trigger.** The harness probe "CI main svlab-online-web" (board request `cd867001`, 2026-12-03 22:16 UTC): main had been
+red for five days and nobody noticed.
+
+**Cause.** The Studio's Forgejo (the primary since 2026-12-02) found no `.forgejo/workflows` folder and ran
+`.github/workflows/deploy.yml` on every push to main. No Forgejo runner serves the personal `ssheleg` repositories (the
+two Linux runners belong to the `passioncode-ai` organisation), so each job sat queued and Forgejo cancelled it a day
+later, which wrote a `failure` status on the commit: run 1 on `ee99b3e` (2026-11-30, cancelled 2026-12-01 22:34 UTC)
+and run 2 on `41cc53c` (2026-12-02, cancelled 2026-12-03 11:40 UTC). Even with a runner that job could not have passed:
+it publishes to GitHub Pages, which only GitHub can do.
+
+**Decision.**
+- `.forgejo/workflows/check.yml` runs the same gate as the `build` script in `package.json` (OG images, unit tests,
+  `astro check`, build, `scripts/check-site.mjs`) in a `node:22-bookworm` container. While that folder exists, Forgejo
+  stops reading `.github/workflows`, so the wrong run is gone.
+- Nightly at 22:00 UTC (23:00 Europe/Warsaw, the operator's CI rule) and on manual dispatch. No push trigger, and no
+  deploy step: production is the Cloudflare Worker bridge, deployed from the Mac Studio (`DEPLOYMENT.md`, "Bridge").
+- `.github/workflows/deploy.yml` is unchanged. It stays for GitHub Pages and for leaving the bridge.
+
+**Open, not in this repository.** The job asks for the runner label `linux-light`. Until the forge owner lets a runner
+serve `ssheleg` repositories, the nightly job will queue and be cancelled like before, and main shows that as red. That
+red is a true signal (no runner), not a broken site, and it needs no change here once a runner exists.
