@@ -95,6 +95,7 @@ public/
 scripts/build-og.mjs            # templated SVG → per-page PNG OG generator (resvg-js)
 scripts/check-site.mjs          # post-build guard: pages, copy, links, anchors, JSON-LD, h1, analytics key injected
 .github/workflows/deploy.yml    # build + publish to GitHub Pages
+.forgejo/workflows/check.yml    # nightly gate on the Studio's Forgejo (no deploy)
 ```
 
 ### Editing the About page

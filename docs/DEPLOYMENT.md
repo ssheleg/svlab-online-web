@@ -5,6 +5,9 @@
 - Environments: production
 - Deploy branch: `main`
 - Deploy trigger: CI on push to `main` (also `workflow_dispatch`)
+- CI on the Studio's Forgejo: `.forgejo/workflows/check.yml`, the same gate as the `build` script, nightly at 22:00 UTC
+  (23:00 Europe/Warsaw) and on dispatch, no deploy step ([decision D-2](decisions.md)). It needs a Forgejo runner with
+  the label `linux-light` that serves `ssheleg` repositories.
 
 ## Platforms / targets
 | Env | Platform | App / service | Region | Notes |
@@ -37,6 +40,7 @@ Commands that must pass before deploying:
 - Health check URL: `https://svlab.online/` → expected HTTP 200 and updated footer/content
 - Analytics: open `https://svlab.online/`, then `scripts/stats.sh 1 "SV Lab"` in `sshlg-analytics` shows `release.events` > 0 (see [`analytics.md`](analytics.md)); growth's `events.list` for app `svlab` (production) shows `page_view` installs > 0
 - CI: workflow name `Deploy site to GitHub Pages` — `gh run list --workflow=deploy.yml --limit 3`
+- Forgejo CI: workflow `Check`, runs listed at `/repos/ssheleg/svlab-online-web/actions/runs` of the Forgejo API
 - Custom domain: GitHub Pages settings should show published at `https://svlab.online`
 
 ## Rollback
