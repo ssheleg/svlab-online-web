@@ -18,9 +18,9 @@ business website to describe every product it charges for.
   requires a seller to publish name, address and tax number. `scripts/check-site.mjs` now requires them on `/legal` instead
   of forbidding them.
 
-**Held.** The third product on SV Lab's Stripe is named in the machine's private-name list, which the IP gate enforces on
-every commit to this public repository with no confirmation. It joins `/products` once the gate's owner allows the name
-here (tracked on the Fabric board, not in this public repository).
+**Held, then released by D-3.** The third product on SV Lab's Stripe was named in the machine's private-name list, which
+the IP gate enforces on every commit to this public repository with no confirmation. It joined `/products` once the
+owner allowed the name here (D-3).
 
 **Left out on purpose.** Products not selling yet or in test mode, apps sold only in app stores (Apple or Google is the
 seller), products of the owner's other companies, and the isolated side of his business: none is sold by SV Lab through
@@ -56,3 +56,25 @@ it publishes to GitHub Pages, which only GitHub can do.
 **Open, not in this repository.** The job asks for the runner label `linux-light`. Until the forge owner lets a runner
 serve `ssheleg` repositories, the nightly job will queue and be cancelled like before, and main shows that as red. That
 red is a true signal (no runner), not a broken site, and it needs no change here once a runner exists.
+
+## D-3 · 2026-12-03 · PrivateClawd joins /products under a narrow name exception
+
+**Order.** D-1's order (all products sold through SV Lab's Stripe on the site), and the owner's answer of 2026-12-02
+12:59 UTC to the question whether the name may appear here, relayed by the Fabric CEO: «Да, узко: исключение только для
+репозитория ssheleg/svlab-online-web и только для публичных фактов продукта (название PrivateClawd, тарифы 39/79/149 USD,
+support@privateclawd.com). Общий список закрытых имён не меняется […]. Исключение
+записать решением в docs/decisions.»
+
+**Decision.**
+- The IP gate's exception is one line in the owner's local public-terms file, scoped to this repository; the shared
+  private-name list is unchanged, so every other repository still refuses the name.
+- `src/data/billing.ts` gains a PrivateClawd card with public facts only, read from privateclawd.com on 2026-12-03:
+  the three plan sizes and their prices, what the balance pays for, cancellation, the 30-day refund window, the support
+  address and the pricing, terms and privacy pages. Nothing about how the product is built goes here.
+- Checkout reads "direct" (SV Lab is the seller) because that is what the live product does today. When PrivateClawd's
+  checkout moves to Stripe Managed Payments, the card changes to "managed" in the same week.
+
+**Compliance notes (for the owner).**
+- PrivateClawd's new terms and privacy policy, which name SV Lab as provider and controller under Polish law, were on its
+  staging, not yet live, on 2026-12-03. Until they ship, the linked live terms still name Delaware law, so the card is best
+  deployed with or after that release.
