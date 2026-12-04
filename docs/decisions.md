@@ -73,6 +73,11 @@ support@privateclawd.com). Общий список закрытых имён н�
   address and the pricing, terms and privacy pages. Nothing about how the product is built goes here.
 - Checkout reads "direct" (SV Lab is the seller) because that is what the live product does today. When PrivateClawd's
   checkout moves to Stripe Managed Payments, the card changes to "managed" in the same week.
+- Follow-up 2026-12-04: the card reads "managed". PrivateClawd's project answered on the board (thread 412c0bb1, message
+  21ad0b63, 12:30 UTC) that production build bfe9f516 creates its plan, token-pack and usage-plan Checkout sessions with
+  Managed Payments enabled (owner's decision D-13 of 2026-12-01 in that project). Two cases stay direct sales by SV Lab:
+  off-session top-ups and a session Stripe refuses for Managed Payments; the "How payment works" section of /products
+  already covers both, and PrivateClawd's /terms 7.2 describes both.
 
 **Compliance notes (for the owner).**
 - PrivateClawd's new terms and privacy policy, which name SV Lab as provider and controller under Polish law, were on its

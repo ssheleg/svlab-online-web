@@ -100,9 +100,11 @@ export const soldProducts: SoldProduct[] = [
       "50 GB computer: 149 USD a month, 30 USD of AI credit included",
       "Balance top-ups pay for AI beyond the plan's credit and for extra disk (10 GB for 5 USD a month)",
     ],
-    // Direct until PrivateClawd's checkout moves to Managed Payments with its
-    // next release; then "managed" (off-session top-ups stay with SV Lab).
-    checkout: "direct",
+    // Managed since PrivateClawd's production build bfe9f516 (2026-12-04): its
+    // Checkout sessions ask for Stripe Managed Payments (board thread 412c0bb1,
+    // message 21ad0b63). Off-session top-ups, and a session Stripe refuses for
+    // Managed Payments, stay direct sales by SV Lab; /products explains both.
+    checkout: "managed",
     refunds:
       "Cancel a plan at any time; it stays active until the end of the paid period, then stops renewing. Refund requests go to support within 30 days of the payment.",
     support: "support@privateclawd.com",
