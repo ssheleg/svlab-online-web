@@ -59,15 +59,14 @@ built site is served as static assets of the Worker `svlab-online-web` ([wrangle
 `svlab.online/*`, in front of the GitHub Pages origin. `www.svlab.online` still reaches GitHub Pages, which redirects to
 the apex.
 
-Credentials, by name only (Observatory vault, issued 2026-12-02 through `tools/cloudflare.py`, 30 days):
-`svlab-online-web/prod/CLOUDFLARE_API_TOKEN` (Workers Scripts Write on the account) and
-`svlab-online-web/prod/CF_WORKERS_ROUTES_TOKEN` (Workers Routes Write on the zone only).
+Credentials stay in the owner's secret vault (issued 2026-12-02, 30 days), named there for this project: a Cloudflare
+API token with Workers Scripts Write on the account, and a routes token with Workers Routes Write on the zone only.
 
 Deploy (build on the Mac Studio, where installs are allowed):
 
 1. A clean install and `npm run build` (tests, `astro check`, `check-site`) must pass.
 2. `npx --yes wrangler@4 deploy` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the environment, the token
-   taken through `use_secret.py run --env prod svlab-online-web CLOUDFLARE_API_TOKEN -- ...` and never printed.
+   taken from the vault by its runner and never printed.
 3. The route `svlab.online/*` to `svlab-online-web` exists once; create it with the routes token
    (`POST /zones/{zone}/workers/routes`) only if it is missing.
 4. Verify: `curl -sI https://svlab.online/products/` answers 200 and the page reads as built.

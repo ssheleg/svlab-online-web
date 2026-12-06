@@ -25,8 +25,8 @@
 //   4xx; nothing older than 24 h; the session rotates after 1 h idle.
 //
 // The App Key is public by design (it ships in every browser). It lives in the
-// observatory vault as sshlg-analytics/prod/APTABASE_APP_KEY_SVLAB and is
-// written into APP_KEY below by an injection script, never typed by hand.
+// owner's secret vault and is written into APP_KEY below by an injection
+// script, never typed by hand.
 
 export const APP_KEY = "A-SH-7744594567";
 export const HOST = "https://analytics.sshlg.me";

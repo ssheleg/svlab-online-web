@@ -69,14 +69,10 @@ commit as any change here; if a CSP is added, it needs `connect-src https://anal
 
 ## The App Key
 
-The key is public by design (it ships in every page). Its source is the observatory vault slot
-`sshlg-analytics/prod/APTABASE_APP_KEY_SVLAB`; it is written into `APP_KEY` in
-`src/lib/aptabase.js` by a script that reads it from its environment, run as:
-
-```sh
-python3 "$(project-observatory full-path)/tools/use_secret.py" run --env prod --vault-only \
-  sshlg-analytics APTABASE_APP_KEY_SVLAB -- python3 <inject-script> src/lib/aptabase.js
-```
+The key is public by design (it ships in every page). Its source is the owner's secret vault,
+where Project Observatory names it for this project; it is written into `APP_KEY` in
+`src/lib/aptabase.js` by a script that reads it from its environment, started by the vault's
+runner so the value is never typed or printed.
 
 A client whose key is not of the form `A-XX-0000000000` sends nothing, and
 `scripts/check-site.mjs` fails the build if the bundled pages lack the client or carry an
