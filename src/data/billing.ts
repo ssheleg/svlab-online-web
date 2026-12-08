@@ -4,8 +4,8 @@
 // the footer.
 //
 // Sources (re-read before changing a price or a route):
-// - Stripe accounts and checkout mode: home-agent report stripe-poland-2026-12-01
-//   (docs/reports/2026-12-01-stripe-poland/README.md, sections 1, 5 and 7).
+// - Stripe accounts and checkout mode: the owner's own records of SV Lab's Stripe
+//   accounts.
 // - Prices and policies: each product's live pages, read 2026-12-02
 //   (prowl.chat/api/plans and its credit packs, screen2shot.com/pricing/,
 //   /refunds/, /seller/); PrivateClawd's read 2026-12-03 (privateclawd.com/pricing,
@@ -100,10 +100,10 @@ export const soldProducts: SoldProduct[] = [
       "50 GB computer: 149 USD a month, 30 USD of AI credit included",
       "Balance top-ups pay for AI beyond the plan's credit and for extra disk (10 GB for 5 USD a month)",
     ],
-    // Managed since PrivateClawd's production build bfe9f516 (2026-12-04): its
-    // Checkout sessions ask for Stripe Managed Payments (board thread 412c0bb1,
-    // message 21ad0b63). Off-session top-ups, and a session Stripe refuses for
-    // Managed Payments, stay direct sales by SV Lab; /products explains both.
+    // Managed since 2026-12-04, as PrivateClawd's team confirmed: its production
+    // Checkout sessions ask for Stripe Managed Payments. Off-session top-ups, and
+    // a session Stripe refuses for Managed Payments, stay direct sales by SV Lab;
+    // /products explains both.
     checkout: "managed",
     refunds:
       "Cancel a plan at any time; it stays active until the end of the paid period, then stops renewing. Refund requests go to support within 30 days of the payment.",
